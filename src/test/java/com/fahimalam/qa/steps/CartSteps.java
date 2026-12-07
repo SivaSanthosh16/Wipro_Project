@@ -37,4 +37,14 @@ public class CartSteps {
     public void theCartContains(String name) {
         assertThat(cart().hasItem(name)).isTrue();
     }
+
+    @When("I remove {string} from the cart")
+    public void iRemoveFromTheCart(String item) {
+        cart().removeItem(item);
+    }
+
+    @Then("the cart contains {int} items")
+    public void theCartContainsItems(int expected) {
+        assertThat(cart().itemCount()).isEqualTo(expected);
+    }
 }

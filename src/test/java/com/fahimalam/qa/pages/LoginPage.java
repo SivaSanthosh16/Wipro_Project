@@ -1,11 +1,10 @@
 package com.fahimalam.qa.pages;
 
+import com.fahimalam.qa.config.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
-
-    private static final String URL = "https://www.saucedemo.com/";
 
     private static final By USERNAME = By.cssSelector("[data-test='username']");
     private static final By PASSWORD = By.cssSelector("[data-test='password']");
@@ -17,8 +16,12 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage open() {
-        driver.get(URL);
+        driver.get(Config.get("app.url", "https://www.saucedemo.com/"));
         return this;
+    }
+
+    public boolean isLoaded() {
+        return visible(USERNAME).isDisplayed();
     }
 
     public void loginAs(String user, String pass) {

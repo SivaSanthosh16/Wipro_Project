@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="mobile-only">
+  <listeners>
+    <listener class-name="com.fahimalam.qa.reports.ReportListener"/>
+  </listeners>
+  <test name="mobile">
+    <classes>
+      <class name="com.fahimalam.qa.mobile.MobileTest"/>
+    </classes>
+  </test>
+</suite>

@@ -1,5 +1,6 @@
 package com.fahimalam.qa.pages;
 
+import com.fahimalam.qa.config.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,7 +15,7 @@ public abstract class BasePage {
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
-        long seconds = Long.parseLong(System.getProperty("wait.seconds", "20"));
+        long seconds = Config.getInt("wait.seconds", 20);
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
     }
 

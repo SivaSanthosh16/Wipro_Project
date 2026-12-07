@@ -9,11 +9,9 @@ on:
 
 # CI strategy
 # ===========
-# Runs the API smoke and the login UI scenarios on every push. Cart scenarios
-# are tagged @cart-ui and skipped in CI: saucedemo.com's add-to-cart button
-# doesn't reliably transition state in headless Chrome under parallel load, so
-# we keep those scenarios local-only. Run the full suite with `mvn test` on
-# your laptop with a visible browser.
+# Runs the provider-selected API suite and the complete headless UI suite.
+# Mobile tests are never invoked by CI because they require a local APK,
+# Android device/emulator, and Appium server.
 
 jobs:
   test:
@@ -36,16 +34,29 @@ jobs:
         with:
           chrome-version: stable
 
-      - name: Run API smoke (fast, no browser)
-        run: mvn -B test -Papi-only
+      - name: Run API tests
+        run: mvn -B clean test -Papi-only
 
-      - name: Run UI smoke (Chrome, headless — login scenarios)
-        run: mvn -B test -Dcucumber.filter.tags="not @cart-ui"
-
-      - name: Upload Cucumber report
+      - name: Upload API reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-report
-          path: target/cucumber-report.*
+          name: api-test-reports
+          path: |
+            target/reports/**
+            target/surefire-reports/**
+          retention-days: 14
+
+      - name: Run UI tests (Chrome, headless)
+        run: mvn -B clean test -Pui-only -Dheadless=true
+
+      - name: Upload UI reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-reports
+          path: |
+            target/reports/**
+            target/screenshots/**
+            target/surefire-reports/**
           retention-days: 14

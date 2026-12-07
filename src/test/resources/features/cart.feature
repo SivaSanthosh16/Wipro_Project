@@ -1,4 +1,4 @@
-@cart-ui
+@cart @ui
 Feature: Shopping cart
 
   Background:
@@ -17,3 +17,10 @@ Feature: Shopping cart
     When I open the cart
     Then the cart contains "Sauce Labs Backpack"
     And the cart contains "Sauce Labs Bike Light"
+
+  Scenario: Remove an item from the cart
+    When I add "Sauce Labs Backpack" to the cart
+    And I open the cart
+    Then the cart contains "Sauce Labs Backpack"
+    When I remove "Sauce Labs Backpack" from the cart
+    Then the cart contains 0 items
